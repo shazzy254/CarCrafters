@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse our extensive collection of premium vehicles - CarCrafters Gallery">
+    <title>Gallery | CarCrafters</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/gallery.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-car-front-fill me-2"></i>
+                <span class="brand-text">CarCrafters</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="gallery.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#about">About</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <button class="btn-dark-mode" id="darkModeToggle" aria-label="Toggle dark mode">
+                            <i class="bi bi-moon-stars-fill"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Gallery Hero Section -->
+    <section class="gallery-hero py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h1 class="display-3 fw-bold gradient-text mb-3">Our Collection</h1>
+                <p class="lead text-muted">Discover your perfect ride from our curated selection</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter & Search Section -->
+    <section class="filter-section py-4">
+        <div class="container">
+            <div class="glass-panel filter-panel p-4">
+                <div class="row g-3 align-items-end">
+                    <!-- Search Bar -->
+                    <div class="col-lg-4">
+                        <label class="form-label fw-bold">
+                            <i class="bi bi-search me-2"></i>Search
+                        </label>
+                        <input type="text" class="form-control search-input" id="searchInput"
+                            placeholder="Search by brand or model...">
+                    </div>
+
+                    <!-- Brand Filter -->
+                    <div class="col-lg-2 col-md-4">
+                        <label class="form-label fw-bold">
+                            <i class="bi bi-building me-2"></i>Brand
+                        </label>
+                        <select class="form-select filter-select" id="brandFilter">
+                            <option value="">All Brands</option>
+                        </select>
+                    </div>
+
+                    <!-- Year Filter -->
+                    <div class="col-lg-2 col-md-4">
+                        <label class="form-label fw-bold">
+                            <i class="bi bi-calendar3 me-2"></i>Year
+                        </label>
+                        <select class="form-select filter-select" id="yearFilter">
+                            <option value="">All Years</option>
+                        </select>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="col-lg-2 col-md-4">
+                        <label class="form-label fw-bold">
+                            <i class="bi bi-tag me-2"></i>Category
+                        </label>
+                        <select class="form-select filter-select" id="categoryFilter">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+
+                    <!-- Sort By -->
+                    <div class="col-lg-2">
+                        <label class="form-label fw-bold">
+                            <i class="bi bi-sort-down me-2"></i>Sort By
+                        </label>
+                        <select class="form-select filter-select" id="sortBy">
+                            <option value="default">Default</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="year-new">Year: Newest First</option>
+                            <option value="year-old">Year: Oldest First</option>
+                            <option value="brand">Brand: A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Results Count & Clear Filters -->
+                <div class="row mt-3">
+                    <div class="col-12 d-flex justify-content-between align-items-center">
+                        <div class="results-count">
+                            <span class="badge bg-gradient-primary" id="resultsCount">0 cars found</span>
+                        </div>
+                        <button class="btn btn-sm btn-outline-gradient" id="clearFilters">
+                            <i class="bi bi-x-circle me-2"></i>Clear Filters
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Grid Section -->
+    <section class="gallery-grid-section py-5">
+        <div class="container">
+            <!-- Loading Spinner -->
+            <div class="text-center py-5" id="loadingSpinner">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-3 text-muted">Loading amazing cars...</p>
+            </div>
+
+            <!-- Cars Grid -->
+            <div class="row g-4" id="carsGrid">
+                <!-- Cars will be dynamically loaded here -->
+            </div>
+
+            <!-- No Results Message -->
+            <div class="text-center py-5 d-none" id="noResults">
+                <div class="glass-panel p-5">
+                    <i class="bi bi-search display-1 text-muted mb-3"></i>
+                    <h3 class="fw-bold mb-3">No Cars Found</h3>
+                    <p class="text-muted mb-4">We couldn't find any cars matching your criteria.</p>
+                    <button class="btn btn-gradient" onclick="document.getElementById('clearFilters').click()">
+                        <i class="bi bi-arrow-clockwise me-2"></i>Reset Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="footer-brand mb-3">
+                        <i class="bi bi-car-front-fill me-2"></i>
+                        <span class="brand-text">CarCrafters</span>
+                    </div>
+                    <p class="text-muted mb-3">Your trusted destination for exploring, comparing, and discovering the
+                        perfect vehicle for your lifestyle.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#features">Features</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h5 class="fw-bold mb-3">Resources</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Car Reviews</a></li>
+                        <li><a href="#">Comparison Tool</a></li>
+                        <li><a href="#">Buying Guide</a></li>
+                        <li><a href="#">Latest News</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h5 class="fw-bold mb-3">Contact</h5>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-envelope me-2"></i>info@carcrafters.com</li>
+                        <li><i class="bi bi-phone me-2"></i>0712345678</li>
+                        <p class="lead text-muted">Discover your perfect ride from our curated selection</p>
+                </div>
+            </div>
+            </section>
+
+            <!-- Filter & Search Section -->
+            <section class="filter-section py-4">
+                <div class="container">
+                    <div class="glass-panel filter-panel p-4">
+                        <div class="row g-3 align-items-end">
+                            <!-- Search Bar -->
+                            <div class="col-lg-4">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-search me-2"></i>Search
+                                </label>
+                                <input type="text" class="form-control search-input" id="searchInput"
+                                    placeholder="Search by brand or model...">
+                            </div>
+
+                            <!-- Brand Filter -->
+                            <div class="col-lg-2 col-md-4">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-building me-2"></i>Brand
+                                </label>
+                                <select class="form-select filter-select" id="brandFilter">
+                                    <option value="">All Brands</option>
+                                </select>
+                            </div>
+
+                            <!-- Year Filter -->
+                            <div class="col-lg-2 col-md-4">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-calendar3 me-2"></i>Year
+                                </label>
+                                <select class="form-select filter-select" id="yearFilter">
+                                    <option value="">All Years</option>
+                                </select>
+                            </div>
+
+                            <!-- Category Filter -->
+                            <div class="col-lg-2 col-md-4">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-tag me-2"></i>Category
+                                </label>
+                                <select class="form-select filter-select" id="categoryFilter">
+                                    <option value="">All Categories</option>
+                                </select>
+                            </div>
+
+                            <!-- Sort By -->
+                            <div class="col-lg-2">
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-sort-down me-2"></i>Sort By
+                                </label>
+                                <select class="form-select filter-select" id="sortBy">
+                                    <option value="default">Default</option>
+                                    <option value="price-low">Price: Low to High</option>
+                                    <option value="price-high">Price: High to Low</option>
+                                    <option value="year-new">Year: Newest First</option>
+                                    <option value="year-old">Year: Oldest First</option>
+                                    <option value="brand">Brand: A-Z</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Results Count & Clear Filters -->
+                        <div class="row mt-3">
+                            <div class="col-12 d-flex justify-content-between align-items-center">
+                                <div class="results-count">
+                                    <span class="badge bg-gradient-primary" id="resultsCount">0 cars found</span>
+                                </div>
+                                <button class="btn btn-sm btn-outline-gradient" id="clearFilters">
+                                    <i class="bi bi-x-circle me-2"></i>Clear Filters
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gallery Grid Section -->
+            <section class="gallery-grid-section py-5">
+                <div class="container">
+                    <!-- Loading Spinner -->
+                    <div class="text-center py-5" id="loadingSpinner">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-3 text-muted">Loading amazing cars...</p>
+                    </div>
+
+                    <!-- Cars Grid -->
+                    <div class="row g-4" id="carsGrid">
+                        <!-- Cars will be dynamically loaded here -->
+                    </div>
+
+                    <!-- No Results Message -->
+                    <div class="text-center py-5 d-none" id="noResults">
+                        <div class="glass-panel p-5">
+                            <i class="bi bi-search display-1 text-muted mb-3"></i>
+                            <h3 class="fw-bold mb-3">No Cars Found</h3>
+                            <p class="text-muted mb-4">We couldn't find any cars matching your criteria.</p>
+                            <button class="btn btn-gradient" onclick="document.getElementById('clearFilters').click()">
+                                <i class="bi bi-arrow-clockwise me-2"></i>Reset Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer py-5">
+                <div class="container">
+                    <div class="row g-4">
+                        <div class="col-lg-4 mb-4 mb-lg-0">
+                            <div class="footer-brand mb-3">
+                                <i class="bi bi-car-front-fill me-2"></i>
+                                <span class="brand-text">CarCrafters</span>
+                            </div>
+                            <p class="text-muted mb-3">Your trusted destination for exploring, comparing, and
+                                discovering
+                                the
+                                perfect vehicle for your lifestyle.</p>
+                            <div class="social-links">
+                                <a href="#" class="social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                                <a href="#" class="social-link" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                                <a href="#" class="social-link" aria-label="Instagram"><i
+                                        class="bi bi-instagram"></i></a>
+                                <a href="#" class="social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-2 col-md-4">
+                            <h5 class="fw-bold mb-3">Quick Links</h5>
+                            <ul class="footer-links">
+                                <li><a href="index.html">Home</a></li>
+                                <li><a href="gallery.html">Gallery</a></li>
+                                <li><a href="index.html#about">About</a></li>
+                                <li><a href="index.html#features">Features</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="col-lg-3 col-md-4">
+                            <h5 class="fw-bold mb-3">Resources</h5>
+                            <ul class="footer-links">
+                                <li><a href="#">Car Reviews</a></li>
+                                <li><a href="#">Comparison Tool</a></li>
+                                <li><a href="#">Buying Guide</a></li>
+                                <li><a href="#">Latest News</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="col-lg-3 col-md-4">
+                            <h5 class="fw-bold mb-3">Contact</h5>
+                            <ul class="footer-links">
+                                <li><i class="bi bi-envelope me-2"></i>info@carcrafters.com</li>
+                                <li><i class="bi bi-phone me-2"></i>0712345678</li>
+                                <li><i class="bi bi-geo-alt me-2"></i>123 Auto Street, Car City</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <hr class="my-4 opacity-25">
+
+                    <div class="text-center text-muted">
+                        <p class="mb-0">&copy; 2024 CarCrafters. All rights reserved. Crafted with <i
+                                class="bi bi-heart-fill text-danger"></i> for car enthusiasts.</p>
+                    </div>
+                </div>
+            </footer>
+
+            <!-- Bootstrap JS -->
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+            <!-- Custom JS -->
+            <script src="/static/js/main.js"></script>
+            <script src="/static/js/gallery.js?v=debug"></script>
+</body>
+
+</html>

@@ -1,0 +1,320 @@
+/* ===================================
+   Gallery Page Styles
+   =================================== */
+
+/* Gallery Hero Section */
+.gallery-hero {
+    background: var(--light-bg);
+    padding-top: 3rem;
+}
+
+/* Filter Section */
+.filter-section {
+    background: var(--light-bg);
+}
+
+.filter-panel {
+    animation: fadeInDown 0.6s ease-out;
+}
+
+/* Form Controls */
+.search-input,
+.filter-select {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--text-dark);
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    transition: var(--transition-smooth);
+    backdrop-filter: blur(10px);
+}
+
+.search-input:focus,
+.filter-select:focus {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 0.25rem rgba(0, 102, 255, 0.15);
+    color: var(--text-dark);
+}
+
+.search-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Dark Mode Form Controls */
+body.dark-mode .search-input,
+body.dark-mode .filter-select {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-light);
+    border-color: var(--glass-border);
+}
+
+body.dark-mode .search-input:focus,
+body.dark-mode .filter-select:focus {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+}
+
+body.dark-mode .filter-select option {
+    background: var(--dark-bg);
+    color: var(--text-light);
+}
+
+/* Results Count Badge */
+.bg-gradient-primary {
+    background: var(--gradient-primary);
+    color: var(--text-light);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 600;
+}
+
+/* Gallery Grid Section */
+.gallery-grid-section {
+    background: var(--light-bg);
+    min-height: 60vh;
+}
+
+#carsGrid {
+    transition: opacity 0.3s ease;
+}
+
+/* Car Card - Redesigned */
+.car-card {
+    position: relative;
+    background: var(--glass-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    height: 300px;
+    /* Fixed height for uniformity */
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.car-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 102, 255, 0.2);
+}
+
+/* Car Image */
+.car-image-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.car-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.car-card:hover .car-image {
+    transform: scale(1.1);
+}
+
+/* Category Badge */
+.category-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    color: #fff;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    z-index: 2;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Hover Overlay Details */
+.car-overlay-details {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 70%, transparent 100%);
+    padding: 2rem 1.5rem 1.5rem;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    z-index: 3;
+}
+
+.car-card:hover .car-overlay-details {
+    transform: translateY(0);
+}
+
+.overlay-brand {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.25rem;
+}
+
+.overlay-model {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    font-family: 'Outfit', sans-serif;
+}
+
+.overlay-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.overlay-year {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+}
+
+.overlay-price {
+    color: #00d4ff;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Modal Styles */
+.modal-content {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+body.dark-mode .modal-content {
+    background: rgba(10, 14, 39, 0.95);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1.5rem;
+}
+
+body.dark-mode .modal-header {
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.modal-body {
+    padding: 0;
+}
+
+.modal-image-container {
+    height: 400px;
+    overflow: hidden;
+    position: relative;
+}
+
+.modal-car-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-details {
+    padding: 2rem;
+}
+
+.modal-brand {
+    color: var(--primary-blue);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.modal-title-custom {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: var(--gradient-primary);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.modal-specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.spec-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.spec-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+}
+
+.spec-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.modal-price-tag {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .car-card {
+        height: 250px;
+    }
+
+    .modal-image-container {
+        height: 250px;
+    }
+
+    .modal-title-custom {
+        font-size: 2rem;
+    }
+}

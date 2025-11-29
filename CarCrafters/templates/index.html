@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="CarCrafters - Your ultimate destination for exploring, comparing, and discovering your dream car">
+    <title>CarCrafters | Discover Your Dream Car</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/gallery.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="mainNav" style="background-color: 0,0,0,1;">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-car-front-fill me-2"></i>
+                <span class="brand-text">CarCrafters</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gallery.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <button class="btn-dark-mode" id="darkModeToggle" aria-label="Toggle dark mode">
+                            <i class="bi bi-moon-stars-fill"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Carousel -->
+    <section id="home" class="hero-section">
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                    <img src="/static/images/mercedes.png" class="d-block w-100" alt="Luxury Sports Car">
+                    <div class="carousel-overlay"></div>
+                    <div class="carousel-caption">
+                        <h1 class="display-3 fw-bold mb-4 animate-fade-in">Discover Your Dream Car</h1>
+                        <p class="lead mb-4 animate-fade-in-delay">Explore the finest collection of automotive
+                            excellence</p>
+                        <a href="gallery.html" class="btn btn-gradient btn-lg animate-fade-in-delay-2">
+                            Explore Gallery <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                    <img src="/static/images/tesla.png" class="d-block w-100" alt="Modern Electric Car">
+                    <div class="carousel-overlay"></div>
+                    <div class="carousel-caption">
+                        <h1 class="display-3 fw-bold mb-4 animate-fade-in">The Future of Mobility</h1>
+                        <p class="lead mb-4 animate-fade-in-delay">Experience cutting-edge automotive technology</p>
+                        <a href="#about" class="btn btn-gradient btn-lg animate-fade-in-delay-2">
+                            Learn More <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="carousel-item">
+                    <img src="/static/images/porsche.png" class="d-block w-100" alt="Classic Luxury Car">
+                    <div class="carousel-overlay"></div>
+                    <div class="carousel-caption">
+                        <h1 class="display-3 fw-bold mb-4 animate-fade-in">Compare & Choose Wisely</h1>
+                        <p class="lead mb-4 animate-fade-in-delay">Make informed decisions with expert insights</p>
+                        <a href="#features" class="btn btn-gradient btn-lg animate-fade-in-delay-2">
+                            Get Started <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Features Section with Glassmorphic Cards -->
+    <section id="features" class="features-section py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Feature Card 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-search"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">Explore Cars</h3>
+                        <p class="text-muted mb-0">Browse through our extensive collection of vehicles from various
+                            manufacturers and categories</p>
+                    </div>
+                </div>
+
+                <!-- Feature Card 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-bar-chart-fill"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">Compare Models</h3>
+                        <p class="text-muted mb-0">Side-by-side comparison tools to help you make the right choice for
+                            your needs</p>
+                    </div>
+                </div>
+
+                <!-- Feature Card 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-lightbulb-fill"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">Expert Insights</h3>
+                        <p class="text-muted mb-0">Get detailed reviews, specifications, and expert recommendations</p>
+                    </div>
+                </div>
+
+                <!-- Feature Card 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="glass-card feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-heart-fill"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">Save Favorites</h3>
+                        <p class="text-muted mb-0">Create your personal collection of dream cars and track your
+                            preferences</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="glass-panel p-5">
+                        <h2 class="display-5 fw-bold mb-4 gradient-text">About CarCrafters</h2>
+                        <p class="lead mb-4">Your trusted companion in the journey to find the perfect vehicle.</p>
+                        <p class="mb-4">At CarCrafters, we understand that choosing a car is more than just a
+                            purchase—it's a lifestyle decision. Whether you're a passionate car enthusiast, a first-time
+                            buyer, or someone exploring options, we're here to guide you.</p>
+                        <p class="mb-4">Our platform offers:</p>
+                        <ul class="feature-list mb-4">
+                            <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Comprehensive car databases
+                                with detailed specifications</li>
+                            <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Advanced comparison tools for
+                                informed decisions</li>
+                            <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Expert reviews and user
+                                testimonials</li>
+                            <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Latest automotive news and
+                                trends</li>
+                        </ul>
+                        <a href="gallery.html" class="btn btn-gradient">
+                            Start Exploring <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-image-grid">
+                        <img src="/static/images/mbwm4.png" alt="Car showcase"
+                            class="img-fluid rounded-4 shadow-lg mb-3">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <img src="/static/images/audiq7.png" alt="Luxury car interior"
+                                    class="img-fluid rounded-4 shadow">
+                            </div>
+                            <div class="col-6">
+                                <img src="/static/images/corvette.png" alt="Sports car"
+                                    class="img-fluid rounded-4 shadow">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Preview Section -->
+    <section id="gallery" class="gallery-section py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3 gradient-text">Featured Collection</h2>
+                <p class="lead text-muted">Explore our handpicked selection of extraordinary vehicles</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Car 1: Mercedes-Benz S-Class -->
+                <div class="col-md-6 col-lg-4 car-item" data-brand="Mercedes-Benz" data-model="S-Class" data-year="2024"
+                    data-category="Luxury Sedan" data-price="Ksh11,500,000">
+                    <div class="car-card" onclick="openCarModal(this)">
+                        <div class="car-image-container">
+                            <span class="category-badge">Luxury Sedan</span>
+                            <img src="/static/images/mercedes.png" alt="Mercedes-Benz S-Class" class="car-image">
+                            <div class="car-overlay-details">
+                                <div class="overlay-brand">Mercedes-Benz</div>
+                                <div class="overlay-model">S-Class</div>
+                                <div class="overlay-info">
+                                    <span class="overlay-year">2024</span>
+                                    <span class="overlay-price">Ksh11,500,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 2: Tesla Model S -->
+                <div class="col-md-6 col-lg-4 car-item" data-brand="Tesla" data-model="Model S" data-year="2024"
+                    data-category="Electric" data-price="Ksh 9,500,000">
+                    <div class="car-card" onclick="openCarModal(this)">
+                        <div class="car-image-container">
+                            <span class="category-badge">Electric</span>
+                            <img src="/static/images/tesla.png" alt="Tesla Model S" class="car-image">
+                            <div class="car-overlay-details">
+                                <div class="overlay-brand">Tesla</div>
+                                <div class="overlay-model">Model S</div>
+                                <div class="overlay-info">
+                                    <span class="overlay-year">2024</span>
+                                    <span class="overlay-price">Ksh 9,500,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 3: BMW M4 -->
+                <div class="col-md-6 col-lg-4 car-item" data-brand="BMW" data-model="M4" data-year="2024"
+                    data-category="Sports" data-price="Ksh 7,850,000">
+                    <div class="car-card" onclick="openCarModal(this)">
+                        <div class="car-image-container">
+                            <span class="category-badge">Sports</span>
+                            <img src="/static/images/mbwm4.png" alt="BMW M4" class="car-image">
+                            <div class="car-overlay-details">
+                                <div class="overlay-brand">BMW</div>
+                                <div class="overlay-model">M4</div>
+                                <div class="overlay-info">
+                                    <span class="overlay-year">2024</span>
+                                    <span class="overlay-price">Ksh 7,850,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 4: Audi Q7 -->
+                <div class="col-md-6 col-lg-4 car-item" data-brand="Audi" data-model="Q7" data-year="2023"
+                    data-category="SUV" data-price="Ksh 6,200,000">
+                    <div class="car-card" onclick="openCarModal(this)">
+                        <div class="car-image-container">
+                            <span class="category-badge">SUV</span>
+                            <img src="/static/images/audiq7.png" alt="Audi Q7" class="car-image">
+                            <div class="car-overlay-details">
+                                <div class="overlay-brand">Audi</div>
+                                <div class="overlay-model">Q7</div>
+                                <div class="overlay-info">
+                                    <span class="overlay-year">2023</span>
+                                    <span class="overlay-price">Ksh 6,200,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 5: Porsche 911 Carrera -->
+                <div class="col-md-6 col-lg-4 car-item" data-brand="Porsche" data-model="911 Carrera" data-year="2024"
+                    data-category="Sports" data-price="Ksh12,500,000">
+                    <div class="car-card" onclick="openCarModal(this)">
+                        <div class="car-image-container">
+                            <span class="category-badge">Sports</span>
+                            <img src="/static/images/porsche.png" alt="Porsche 911 Carrera" class="car-image">
+                            <div class="car-overlay-details">
+                                <div class="overlay-brand">Porsche</div>
+                                <div class="overlay-model">911 Carrera</div>
+                                <div class="overlay-info">
+                                    <span class="overlay-year">2024</span>
+                                    <span class="overlay-price">Ksh12,500,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 6: Toyota Camry -->
+                <div class="col-md-6 col-lg-4 car-item" data-brand="Toyota" data-model="Camry" data-year="2024"
+                    data-category="Sedan" data-price="Ksh28,500,000">
+                    <div class="car-card" onclick="openCarModal(this)">
+                        <div class="car-image-container">
+                            <span class="category-badge">Sedan</span>
+                            <img src="/static/images/camry.png" alt="Toyota Camry" class="car-image">
+                            <div class="car-overlay-details">
+                                <div class="overlay-brand">Toyota</div>
+                                <div class="overlay-model">Camry</div>
+                                <div class="overlay-info">
+                                    <span class="overlay-year">2024</span>
+                                    <span class="overlay-price">Ksh28,500,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="gallery.html" class="btn btn-gradient btn-lg">
+                    View Full Gallery <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section py-5">
+        <div class="container">
+            <div class="glass-panel text-center p-5">
+                <h2 class="display-5 fw-bold mb-4">Ready to Find Your Perfect Car?</h2>
+                <p class="lead mb-4">Join thousands of car enthusiasts who trust CarCrafters for their automotive
+                    journey</p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="gallery.html" class="btn btn-gradient btn-lg">
+                        Browse Collection <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                    <a href="#about" class="btn btn-outline-gradient btn-lg">
+                        Learn More <i class="bi bi-info-circle ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Car Detail Modal -->
+    <div class="modal fade" id="carDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Car Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-0">
+                        <div class="col-lg-7">
+                            <div class="modal-image-container">
+                                <img src="" alt="Car Image" class="modal-car-image" id="modalImage">
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="modal-details">
+                                <div class="modal-brand" id="modalBrand">Brand</div>
+                                <h2 class="modal-title-custom" id="modalModel">Model</h2>
+                                <div class="modal-price-tag" id="modalPrice">Price</div>
+
+                                <div class="modal-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Year</span>
+                                        <span class="spec-value" id="modalYear">2024</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Category</span>
+                                        <span class="spec-value" id="modalCategory">Category</span>
+                                    </div>
+                                </div>
+
+                                <p class="text-muted mb-4">
+                                    Experience the perfect blend of performance, luxury, and style with this exceptional
+                                    vehicle.
+                                    Meticulously crafted to deliver an unforgettable driving experience.
+                                </p>
+
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-gradient btn-lg">
+                                        <i class="bi bi-whatsapp me-2"></i>Inquire Now
+                                    </button>
+                                    <button class="btn btn-outline-dark btn-lg" data-bs-dismiss="modal">
+                                        Close Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="footer-brand mb-3">
+                        <i class="bi bi-car-front-fill me-2"></i>
+                        <span class="brand-text">CarCrafters</span>
+                    </div>
+                    <p class="text-muted mb-3">Your trusted destination for exploring, comparing, and discovering the
+                        perfect vehicle for your lifestyle.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#features">Features</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h5 class="fw-bold mb-3">Resources</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Car Reviews</a></li>
+                        <li><a href="#">Comparison Tool</a></li>
+                        <li><a href="#">Buying Guide</a></li>
+                        <li><a href="#">Latest News</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h5 class="fw-bold mb-3">Contact</h5>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-envelope me-2"></i>info@carcrafters.com</li>
+                        <li><i class="bi bi-phone me-2"></i>0712345678</li>
+                        <li><i class="bi bi-geo-alt me-2"></i>123 Auto Street, Car City</li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="my-4 opacity-25">
+
+            <div class="text-center text-muted">
+                <p class="mb-0">&copy; 2024 CarCrafters. All rights reserved. Crafted with <i
+                        class="bi bi-heart-fill text-danger"></i> for car enthusiasts.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/gallery.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+[
+    {
+        "id": 1,
+        "brand": "Mercedes-Benz",
+        "model": "S-Class",
+        "year": "2024",
+        "price": "Ksh11,500,000",
+        "image": "../static/images/mercedes.png",
+        "category": "Luxury Sedan"
+    },
+    {
+        "id": 2,
+        "brand": "Tesla",
+        "model": "Model S",
+        "year": "2024",
+        "price": "Ksh 9,500,000",
+        "image": "../static/images/tesla.png",
+        "category": "Electric"
+    },
+    {
+        "id": 3,
+        "brand": "BMW",
+        "model": "M4",
+        "year": "2024",
+        "price": "Ksh 7,850,000",
+        "image": "../static/images/mbwm4.png",
+        "category": "Sports"
+    },
+    {
+        "id": 4,
+        "brand": "Audi",
+        "model": "Q7",
+        "year": "2023",
+        "price": "Ksh 6,200,000",
+        "image": "../static/images/audiq7.png",
+        "category": "SUV"
+    },
+    {
+        "id": 5,
+        "brand": "Porsche",
+        "model": "911 Carrera",
+        "year": "2024",
+        "price": "Ksh12,500,000",
+        "image": "../static/images/porsche.png",
+        "category": "Sports"
+    },
+    {
+        "id": 6,
+        "brand": "Toyota",
+        "model": "Camry",
+        "year": "2024",
+        "price": "Ksh28,500,000",
+        "image": "../static/images/camry.png",
+        "category": "Sedan"
+    },
+    {
+        "id": 7,
+        "brand": "Honda",
+        "model": "Accord",
+        "year": "2024",
+        "price": "Ksh 3,000,000",
+        "image": "../static/images/honda.png",
+        "category": "Sedan"
+    },
+    {
+        "id": 8,
+        "brand": "Ford",
+        "model": "Mustang",
+        "year": "2023",
+        "price": "Ksh4,500,000",
+        "image": "../static/images/ford.png",
+        "category": "Sports"
+    },
+    {
+        "id": 9,
+        "brand": "Chevrolet",
+        "model": "Corvette",
+        "year": "2024",
+        "price": "Ksh 6,800,000",
+        "image": "../static/images/corvette.png",
+        "category": "Sports"
+    },
+    {
+        "id": 10,
+        "brand": "Lexus",
+        "model": "RX 350",
+        "year": "2024",
+        "price": "Ksh5,200,000",
+        "image": "../static/images/lexus.png",
+        "category": "SUV"
+    },
+    {
+        "id": 11,
+        "brand": "Range Rover",
+        "model": "Sport",
+        "year": "2024",
+        "price": "Ksh8,500,000",
+        "image": "../static/images/rangerover.png",
+        "category": "SUV"
+    },
+    {
+        "id": 12,
+        "brand": "Jaguar",
+        "model": "F-Type",
+        "year": "2023",
+        "price": "Ksh 7,200,000",
+        "image": "../static/images/jaguar.png",
+        "category": "Sports"
+    }
+]
